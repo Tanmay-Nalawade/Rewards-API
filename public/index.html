@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persona Classifier</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>User Persona Classifier</h1>
+        <p>
+          Answer six questions to classify a user into one of six reward personas.
+          Teammates can also call <code>POST /api/classify</code> directly.
+        </p>
+      </header>
+
+      <form id="classifier-form" novalidate>
+        <label>
+          How many household members do you have?
+          <input
+            type="number"
+            name="householdMembers"
+            min="1"
+            value="2"
+            required
+          />
+        </label>
+
+        <label>
+          How much time do you spend outdoors on average (hours per week)?
+          <input
+            type="number"
+            name="outdoorHoursPerWeek"
+            min="0"
+            step="0.5"
+            value="5"
+            required
+          />
+        </label>
+
+        <label>
+          What is your occupation?
+          <input
+            type="text"
+            name="occupation"
+            placeholder="e.g. office manager, farmer, remote engineer"
+            required
+          />
+        </label>
+
+        <label>
+          Do you have animals or pets, or are you in contact with animals more?
+          <select name="animalContact" required>
+            <option value="none">No regular animal contact</option>
+            <option value="pets">Pets at home</option>
+            <option value="livestock">Livestock / farm animals</option>
+            <option value="both">Both pets and livestock / ag work</option>
+          </select>
+        </label>
+
+        <label>
+          Do you have air conditioning or swamp coolers?
+          <select name="coolingType" required>
+            <option value="ac">Air conditioning</option>
+            <option value="swamp_cooler">Swamp cooler</option>
+            <option value="both">Both</option>
+            <option value="none">Neither</option>
+          </select>
+        </label>
+
+        <label>
+          What are your hobbies? (comma-separated)
+          <input
+            type="text"
+            name="hobbies"
+            placeholder="e.g. hiking, yoga, gaming"
+            required
+          />
+        </label>
+
+        <button type="submit">Classify</button>
+      </form>
+
+      <section id="result" class="result hidden" aria-live="polite"></section>
+
+      <section class="api-docs">
+        <h2>API for teammates</h2>
+        <pre><code>POST /api/classify
+Content-Type: application/json
+
+{
+  "householdMembers": 4,
+  "outdoorHoursPerWeek": 12,
+  "occupation": "teacher",
+  "animalContact": "pets",
+  "coolingType": "ac",
+  "hobbies": ["hiking", "family events", "reading"]
+}</code></pre>
+        <p>Also available: <code>GET /api/personas</code>, <code>GET /api/questions</code>, <code>POST /api/classify/batch</code></p>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
